@@ -2,7 +2,7 @@
   {
     "id": "creation", "title": "Creation", "type": "other", "major": true,
     "summary": "God creates the heavens and the earth, and makes humanity in his image.",
-    "dates": { "early": { "start": { "year": -4113 }, "confidence": "unknown" }, "late": { "start": { "year": -3927 }, "confidence": "unknown" } },
+    "dates": { "early": { "start": { "year": -4173 }, "confidence": "unknown" }, "late": { "start": { "year": -3987 }, "confidence": "unknown" } },
     "dateNote": "Placed at the start of the Genesis 5 genealogy; Scripture gives no date.",
     "people": ["adam", "eve"],
     "scripture": [{ "book": "Genesis", "chapter": 1, "endChapter": 2 }]
@@ -10,7 +10,7 @@
   {
     "id": "fall", "title": "The Fall", "type": "judgment", "major": true,
     "summary": "Tempted by the serpent, Adam and Eve eat from the tree God forbade them. Sin and death enter the world, and God sends them out of Eden, with the first promise of the serpent's defeat (Genesis 3:15).",
-    "dates": { "early": { "start": { "year": -4113 }, "confidence": "unknown" }, "late": { "start": { "year": -3927 }, "confidence": "unknown" } },
+    "dates": { "early": { "start": { "year": -4173 }, "confidence": "unknown" }, "late": { "start": { "year": -3987 }, "confidence": "unknown" } },
     "dateNote": "Scripture doesn't say how long after Creation; placed with it. Genesis doesn't call God's dealings with Adam a covenant. Hosea 6:7 may (\"like Adam, they have transgressed the covenant\", though Adam may be the city of Joshua 3:16), and some traditions speak of a covenant with Adam, the \"covenant of works\" in Reformed theology.",
     "people": ["adam", "eve"],
     "scripture": [{ "book": "Genesis", "chapter": 3 }]
@@ -18,7 +18,7 @@
   {
     "id": "cain-abel", "title": "Cain and Abel", "type": "judgment", "alsoTypes": ["death"],
     "summary": "God accepts Abel's offering and not Cain's; Cain kills his brother in anger, and God sends him out to wander, marked so that no one will kill him.",
-    "dates": { "early": { "start": { "year": -3984 }, "confidence": "unknown" }, "late": { "start": { "year": -3798 }, "confidence": "unknown" } },
+    "dates": { "early": { "start": { "year": -4044 }, "confidence": "unknown" }, "late": { "start": { "year": -3858 }, "confidence": "unknown" } },
     "dateNote": "Before Seth's birth, when Adam was 130 (Genesis 4:25; 5:3); how long before isn't told.",
     "people": ["adam", "eve"],
     "scripture": [{ "book": "Genesis", "chapter": 4, "verse": 1, "endVerse": 16 }]
@@ -26,15 +26,15 @@
   {
     "id": "flood", "title": "The Flood", "type": "judgment", "major": true,
     "summary": "God judges a corrupt world by a flood and saves Noah, his family and the animals in the ark, until the waters recede and the ark comes to rest on the mountains of Ararat.",
-    "dates": { "early": { "start": { "year": -2457 }, "confidence": "unknown" }, "late": { "start": { "year": -2271 }, "confidence": "unknown" } },
-    "dateNote": "1,656 years after Creation by the Masoretic genealogies (Genesis 5; 7:6). The Septuagint and other readings give different totals.",
+    "dates": { "early": { "start": { "year": -2517 }, "confidence": "unknown" }, "late": { "start": { "year": -2331 }, "confidence": "unknown" } },
+    "dateNote": "1,656 years after Creation by the Masoretic genealogies (Genesis 5; 7:6), and 352 years before Abram's birth (Genesis 11:10–32), taking Terah to be 130 when Abram was born, as Acts 7:4 implies; reading \"when Terah was 70 years old\" (Genesis 11:26) as Abram's birth would make it 60 years later. The Septuagint and other readings give different totals.",
     "people": ["noah"], "locations": ["ararat"],
     "scripture": [{ "book": "Genesis", "chapter": 6, "verse": 9, "endChapter": 8, "endVerse": 19 }]
   },
   {
     "id": "noah-covenant", "title": "God's covenant with Noah", "type": "covenant", "major": true, "partOf": "flood",
     "summary": "Noah builds an altar and offers burnt offerings, and God makes a covenant with him and every living creature: \"never again will there be a flood to destroy the earth.\" The rainbow is its sign.",
-    "dates": { "early": { "start": { "year": -2457 }, "confidence": "unknown" }, "late": { "start": { "year": -2271 }, "confidence": "unknown" } },
+    "dates": { "early": { "start": { "year": -2517 }, "confidence": "unknown" }, "late": { "start": { "year": -2331 }, "confidence": "unknown" } },
     "dateNote": "As Noah and his family leave the ark, a year and ten days after the Flood began (Genesis 7:11; 8:14–18).",
     "people": ["noah"], "locations": ["ararat"],
     "scripture": [{ "book": "Genesis", "chapter": 8, "verse": 20, "endChapter": 9, "endVerse": 17 }]
@@ -42,7 +42,7 @@
   {
     "id": "babel", "title": "The Tower of Babel", "type": "judgment", "major": true,
     "summary": "People unite to build a tower to the heavens; God confuses their language and scatters them.",
-    "dates": { "early": { "start": { "year": -2356 }, "confidence": "unknown" }, "late": { "start": { "year": -2170 }, "confidence": "unknown" } },
+    "dates": { "early": { "start": { "year": -2416 }, "confidence": "unknown" }, "late": { "start": { "year": -2230 }, "confidence": "unknown" } },
     "dateNote": "Sometimes linked to the days of Peleg, because \"in his days the earth was divided\" (Genesis 10:25).",
     "locations": ["babel"],
     "scripture": [{ "book": "Genesis", "chapter": 10 }, { "book": "Genesis", "chapter": 11, "verse": 1, "endVerse": 9 }]

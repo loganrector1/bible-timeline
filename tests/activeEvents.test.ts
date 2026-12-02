@@ -51,8 +51,8 @@ describe("selected event", () => {
   });
 
   test("at the ends of time, there's only one neighbour", () => {
-    expect(ids(-4113, "creation")).toContain("creation");
-    expect(ids(-4113, "creation")).toHaveLength(NEAREST_COUNT);
+    expect(ids(-4173, "creation")).toContain("creation");
+    expect(ids(-4173, "creation")).toHaveLength(NEAREST_COUNT);
   });
 });
 

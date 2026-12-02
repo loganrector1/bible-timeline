@@ -151,6 +151,30 @@ describe("the family tree", () => {
     expect(time.yAt(time.yearAt(1234))).toBeCloseTo(1234);
   });
 
+  test("a row with born years is at the earliest, in both chronologies", () => {
+    const all = [...data.people, ...data.genealogy];
+    for (const chron of ["early", "late"]) {
+      for (const e of all.filter((e) => e.born)) {
+        const layout = layoutFamily(e.id);
+        const time = treeTime(layout, chron)!;
+        const y = layout.cards.get(e.id)!.y;
+        const row = all.filter((o) => o.born && layout.cards.get(o.id)?.y === y);
+        const year = Math.min(...row.map((o) => o.born![chron] ?? o.born![DEFAULT_CHRONOLOGY]));
+        expect(time.yearAt(y), `${e.id} (${chron})`).toBeCloseTo(year);
+      }
+    }
+  });
+
+  test("Shem's sons are born after the Flood, Shem before it (Genesis 10:1; 11:10)", () => {
+    const layout = layoutFamily("shem");
+    for (const chron of ["early", "late"]) {
+      const time = treeTime(layout, chron)!;
+      const flood = datesFor(eventsById.get("flood")!, chron)!.start.year;
+      expect(time.yearAt(layout.cards.get("shem")!.y)).toBeLessThan(flood);
+      expect(time.yearAt(layout.cards.get("arphaxad")!.y)).toBeGreaterThan(flood);
+    }
+  });
+
   test("every name from the genealogies belongs to a family", () => {
     for (const n of data.genealogy) expect(hasFamily(n.id), n.id).toBe(true);
     expect(familyOf("adam")).toContain("jesus");

@@ -19,6 +19,16 @@ export const DateSpec = z.object({
 /** Dates keyed by chronology id. Must include the default chronology. */
 const Dates = z.record(z.string(), DateSpec);
 
+/**
+ * A birth year (astronomical) keyed by chronology id, used only to set where the family tree's
+ * rows fall in time, never shown. Rows are generations, so a row between two dated people is
+ * placed evenly between them; where Scripture spaces them unevenly (Genesis 5 and 11) that put
+ * Shem's sons before the Flood. For genealogy names whose ages Scripture gives, and for people
+ * whose `dates` aren't a lifespan (a reign) or who have none, where the tree otherwise contradicts
+ * the story (Rahab born after Jericho fell). Roughly placed where Scripture gives only "by then".
+ */
+const Born = z.record(z.string(), z.number().int());
+
 export const ScriptureRef = z.object({
   book: z.string(),
   chapter: z.number().int().min(1),
@@ -113,6 +123,7 @@ export const Person = z.object({
    */
   dates: Dates.optional(),
   dateNote: z.string().optional(),
+  born: Born.optional(),
   /**
    * For kings: the years they reigned alone (Thiele), their bar in the Kings lane. Only when it
    * differs from `dates`, which is then a lifespan or a reign counted from a coregency.
@@ -144,6 +155,7 @@ export const GenealogyName = z.object({
   spouses: ids,
   scripture: z.array(ScriptureRef).default([]),
   note: z.string().optional(),
+  born: Born.optional(),
 });
 
 /**

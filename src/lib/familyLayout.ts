@@ -1,5 +1,6 @@
 import dagre from "@dagrejs/dagre";
 import { data, datesFor } from "../data";
+import { DEFAULT_CHRONOLOGY } from "../data/chronologies";
 import { specBounds } from "./dates";
 import { familyGraph, familyOf, kinById, type FamilyGraph } from "./family";
 
@@ -158,9 +159,9 @@ function shiftIn(cards: Map<string, LaidCard>, unions: LaidUnion[], edges: LaidE
 export type TreeTime = { yearAt: (y: number) => number; yAt: (year: number) => number };
 
 /**
- * How the tree's rows line up with time, so it can follow the timeline: each dated person's row is
- * the year their dates start, and rows between are interpolated (for scrolling only; no date is
- * shown for them). Rows are generations, not years (Adam to Abraham is 20 rows over 2,000 years,
+ * How the tree's rows line up with time, so it can follow the timeline: a row with a `born` year
+ * (a genealogy name's or a person's) or a dated person is anchored at that year, else the year
+ * their dates start, and rows between are interpolated (for scrolling only; no date is shown). Rows are generations, not years (Adam to Abraham is 20 rows over 2,000 years,
  * David to Jesus 28 or 43 over 1,000), so the scale changes as you go. Anchors that would run
  * backwards (a row placed above an earlier person) are skipped. Undefined with under two anchors:
  * such a tree (Peter's family) moves on its own.
@@ -168,8 +169,11 @@ export type TreeTime = { yearAt: (y: number) => number; yAt: (year: number) => n
 export function treeTime(layout: FamilyLayout, chron: string): TreeTime | undefined {
   const dated = [...layout.cards.values()]
     .flatMap((c) => {
-      const person = kinById(c.id)?.person;
-      const spec = person && datesFor(person, chron);
+      const kin = kinById(c.id);
+      const born = kin?.person?.born ?? kin?.genealogy?.born;
+      const year = born?.[chron] ?? born?.[DEFAULT_CHRONOLOGY];
+      if (year !== undefined) return [{ y: c.y, year }];
+      const spec = kin?.person && datesFor(kin.person, chron);
       return spec ? [{ y: c.y, year: specBounds(spec)[0] }] : [];
     })
     .sort((a, b) => a.y - b.y || a.year - b.year);
