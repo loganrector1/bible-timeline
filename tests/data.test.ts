@@ -153,9 +153,13 @@ describe("the family tree", () => {
 
   test("a row with born years is at the earliest, in both chronologies", () => {
     const all = [...data.people, ...data.genealogy];
+    // One layout per family: laying out the main tree takes a while.
+    const layouts: ReturnType<typeof layoutFamily>[] = [];
+    const layoutOf = (id: string) =>
+      layouts.find((l) => l.cards.has(id)) ?? layouts[layouts.push(layoutFamily(id)) - 1];
     for (const chron of ["early", "late"]) {
       for (const e of all.filter((e) => e.born)) {
-        const layout = layoutFamily(e.id);
+        const layout = layoutOf(e.id);
         const time = treeTime(layout, chron)!;
         const y = layout.cards.get(e.id)!.y;
         const row = all.filter((o) => o.born && layout.cards.get(o.id)?.y === y);
